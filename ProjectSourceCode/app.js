@@ -123,18 +123,67 @@ app.get('/difficulty', async (req, res) => {
 
 //======== ACTIVE GAME ==================
 app.get('/activeGame', async (req, res) => {
+  try {
+    const q = await makeCapitalQuestion();
+    req.session.answer = q.answer;        // kept on the server, not in the page
 
-  res.render('activeGame');
+    const result = req.session.lastResult;
+    delete req.session.lastResult;        // show the result message once
 
-
+    res.render('activeGame', {
+      question: q.question,
+      options: q.options,
+      score: req.session.score || 0,
+      result,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Could not load a question.');
+  }
 });
- 
+
+//======== QUESTION BUILDER ==================
+function shuffle(list) {
+  return list
+    .map((item) => ({item, sort: Math.random()}))
+    .sort((a, b) => a.sort - b.sort)
+    .map(({item}) => item);
+}
+
+async function makeCapitalQuestion() {
+  // One random country as the right answer
+  const correct = await db.one(
+    `SELECT c_name, c_capital FROM countries
+     WHERE c_capital IS NOT NULL
+     ORDER BY RANDOM() LIMIT 1`
+  );
+
+  // Three random wrong capitals
+  const wrong = await db.any(
+    `SELECT c_capital FROM (
+       SELECT DISTINCT c_capital FROM countries
+       WHERE c_capital IS NOT NULL AND c_capital <> $1
+     ) t
+     ORDER BY RANDOM() LIMIT 3`,
+    [correct.c_capital]
+  );
+
+  return {
+    question: `What is the capital of ${correct.c_name}?`,
+    answer: correct.c_capital,
+    options: shuffle([correct.c_capital, ...wrong.map((w) => w.c_capital)]),
+  };
+}
+
 app.post('/answer', (req, res) => {
-  console.log('Chose:', req.body.choice);
+  const correct = req.session.answer;
+  const isCorrect = req.body.choice === correct;
+
+  if (isCorrect) {
+    req.session.score = (req.session.score || 0) + 1;
+    req.session.lastResult = 'Correct!';
+  } else {
+    req.session.lastResult = `Not quite. The answer was ${correct}.`;
+  }
   res.redirect('/activeGame');
 });
- 
-// 5. last line
-// module.exports = app;
-//added db so index can use it with api
-module.exports = { app, db };
