@@ -11,15 +11,15 @@ CREATE TABLE IF NOT EXISTS leaderboard (
     score VARCHAR(60) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS  countries (
-    country_id SERIAL PRIMARY KEY,
-    c_name VARCHAR(100) UNIQUE NOT NULL,
+CREATE TABLE IF NOT EXISTS countries (
+    c_id SERIAL PRIMARY KEY,
+    c_name VARCHAR(100) NOT NULL UNIQUE,
     c_capital VARCHAR(100),
-    c_codes VARCHAR(3) UNIQUE,
+    c_codes VARCHAR(10),
     c_flag TEXT,
     c_region VARCHAR(50),
     c_population BIGINT,
-    c_area INT
+    c_area DOUBLE PRECISION
 );
 
 CREATE TABLE IF NOT EXISTS friends (
