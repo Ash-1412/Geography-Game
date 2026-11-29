@@ -18,4 +18,8 @@
 - navbar will be put as tags for hbs files
 
 11.17.26
--added Api to database
+- added Api to database
+- connected to render
+
+11.29.26
+- connected API to game, basis is done, needs to be touched up

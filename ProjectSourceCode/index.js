@@ -1,4 +1,4 @@
-const {app} = require('./app');
+const app = require('./app');
 const {db, pgp} = require('./src/db');
 
 const port = process.env.PORT || 3000;

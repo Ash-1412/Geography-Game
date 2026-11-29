@@ -17,16 +17,17 @@
             <header id="question-header">
                 <div class="logo" aria-hidden="true">&#10022;</div>
                 <h1 id="game-title">Geo Game</h1>
-                <h2 id="question-text">What is the capital of France?</h2>
+                <h2 id="question-text">{{question}}</h2>
+                {{#if result}}<p id="result">{{result}}</p>{{/if}}
+                <p id="score">Score: {{score}}</p>
             </header>
 
             <form id="options-form" action="/answer" method="POST">
 
                 <div class="options">
-                    <button type="submit" name="choice" value="Paris" class="option-btn">Paris</button>
-                    <button type="submit" name="choice" value="Rome" class="option-btn">Rome</button>
-                    <button type="submit" name="choice" value="Madrid" class="option-btn">Madrid</button>
-                    <button type="submit" name="choice" value="Berlin" class="option-btn">Berlin</button>
+                    {{#each options}}
+                    <button type="submit" name="choice" value="{{this}}" class="option-btn">{{this}}</button>
+                    {{/each}}
                 </div>
 
             </form>

@@ -187,3 +187,5 @@ app.post('/answer', (req, res) => {
   }
   res.redirect('/activeGame');
 });
+
+module.exports = app;
