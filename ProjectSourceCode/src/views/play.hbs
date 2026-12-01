@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Choose a Game - Geo Game</title>
+    <link rel="stylesheet" href="/resources/css/styles.css">
+</head>
+
+<body>
+
+    {{> navbar}}
+
+    <main id="setup-screen">
+
+        <div class="game-card">
+
+            <header id="setup-header">
+                <div class="logo" aria-hidden="true">&#10022;</div>
+                <h1 id="game-title">Geo Game</h1>
+                <h2>Choose Your Quiz</h2>
+            </header>
+
+            {{#if error}}
+            <p id="setup-error" role="alert">{{error}}</p>
+            {{/if}}
+
+            <form id="setup-form" action="/startGame" method="POST">
+
+                <div class="field">
+                    <label class="form-label" for="region">Region</label>
+                    <select class="form-control" id="region" name="region" required>
+                        <option value="all">All regions</option>
+                        {{#each regions}}
+                        <option value="{{this}}">{{this}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label class="form-label" for="difficulty">Difficulty</label>
+                    <select class="form-control" id="difficulty" name="difficulty" required>
+                        {{#each difficulties}}
+                        <option value="{{key}}">{{label}} ({{hints}} hints)</option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <button type="submit" class="option-btn">Start Quiz</button>
+
+            </form>
+
+            <nav id="setup-links" aria-label="Game links">
+                <p><a href="/">Back to Start</a></p>
+            </nav>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

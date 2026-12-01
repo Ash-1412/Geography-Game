@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geo Game</title>
     <link rel="stylesheet" href="/resources/css/styles.css">
 </head>
 
 <body>
 
     {{> navbar}}
-    
+
     <main id="question-screen">
 
         <div class="game-card">
@@ -17,10 +18,24 @@
             <header id="question-header">
                 <div class="logo" aria-hidden="true">&#10022;</div>
                 <h1 id="game-title">Geo Game</h1>
-                <h2 id="question-text">{{question}}</h2>
+                <p class="progress">Question {{number}} of {{total}} &middot; {{regionLabel}} &middot; {{difficultyLabel}}</p>
                 {{#if result}}<p id="result">{{result}}</p>{{/if}}
                 <p id="score">Score: {{score}}</p>
+                <h2 id="question-text">Which country is this?</h2>
             </header>
+
+            <ul class="hints">
+                {{#each hints}}
+                <li>
+                    <span class="hint-label">{{label}}:</span>
+                    {{#if image}}
+                    <img class="flag-img" src="{{image}}" alt="Flag hint">
+                    {{else}}
+                    {{text}}
+                    {{/if}}
+                </li>
+                {{/each}}
+            </ul>
 
             <form id="options-form" action="/answer" method="POST">
 
@@ -33,7 +48,7 @@
             </form>
 
             <nav id="question-links" aria-label="Game links">
-                <p><a href="/">Back to Start</a></p>
+                <p><a href="/play">Change region or difficulty</a></p>
             </nav>
 
         </div>

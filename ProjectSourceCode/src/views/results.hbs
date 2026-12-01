@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Results - Geo Game</title>
+    <link rel="stylesheet" href="/resources/css/styles.css">
+</head>
+
+<body>
+
+    {{> navbar}}
+
+    <main id="results-screen">
+
+        <div class="game-card">
+
+            <header id="results-header">
+                <div class="logo" aria-hidden="true">&#10022;</div>
+                <h1 id="game-title">Geo Game</h1>
+                <h2>Quiz Complete!</h2>
+                {{#if result}}<p id="result">{{result}}</p>{{/if}}
+                <p id="final-score">You scored {{score}} out of {{total}}</p>
+                <p class="progress">{{regionLabel}} &middot; {{difficultyLabel}}</p>
+            </header>
+
+            <div class="options">
+                <a class="option-btn" href="/play">Play Again</a>
+            </div>
+
+            <nav id="results-links" aria-label="Game links">
+                <p><a href="/">Back to Start</a></p>
+            </nav>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
