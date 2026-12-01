@@ -1,72 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geo Game</title>
-
-    <style>
-        body {
-            background-color: #e5e5e5;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-        }
-
-        .menu {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            border: 2px solid black;
-            border-radius: 50%;
-            padding: 15px;
-            font-size: 24px;
-        }
-
-        h1 {
-            font-size: 100px;
-            font-weight: normal;
-            margin-top: 30px;
-            margin-bottom: 0;
-        }
-
-        .play {
-            border: 2px solid black;
-            border-radius: 50%;
-            width: 120px;
-            height: 120px;
-            margin: 180px auto 70px;
-            font-size: 70px;
-            line-height: 120px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: space-evenly;
-        }
-
-        .button {
-            border: 2px solid black;
-            padding: 20px 40px;
-            font-size: 30px;
-        }
-    </style>
+    <meta name="theme-color" content="#1d3d42">
+    <title>GEO GAME | Explore the World</title>
+    <!-- The version number ensures your browser loads the new CSS. -->
+    <link rel="stylesheet" href="/resources/css/styles.css?v=home2">
 </head>
+<body class="home-page">
 
-<body>
+    {{> navbar}}
 
-    <div class="menu">⋮</div>
+    <main class="home-main">
+        <section class="home-hero" aria-labelledby="home-title">
+            <p class="home-eyebrow"><span aria-hidden="true">✦</span> YOUR GEOGRAPHY ADVENTURE STARTS HERE</p>
+            <h1 id="home-title">GEO <span>GAME</span></h1>
+            <p class="home-subtitle">
+                How well do you know our world? Explore different regions,
+                challenge your knowledge, and climb toward your personal best.
+            </p>
 
-    <h1>GEO<br>GAME</h1>
+            <div class="home-actions">
+                <a class="home-play-button" href="/play">▶ &nbsp;Play Now</a>
+                <a class="home-secondary-button" href="/profile">View Profile</a>
+            </div>
+        </section>
 
-    <div class="play">▶</div>
+        <section class="home-world" aria-label="Explore the world">
+            <div class="home-world-topline">
+                <span><span class="home-status-dot" aria-hidden="true"></span> THE WORLD IS YOUR PLAYGROUND</span>
+                <span class="home-world-coordinate" aria-hidden="true">N · E · S · W</span>
+            </div>
+            <img src="/resources/img/worldmap1.png" alt="Illustrated world map showing country borders">
+            <div class="home-world-bottomline">
+                <strong>Where will you explore first?</strong>
+                <span>Six continents. One big adventure.</span>
+            </div>
+        </section>
 
-    <div class="buttons">
-        <div class="button"><a href="/levels">Levels</a></div>
-        <div class="button"><a href="/shop">Shop</a></div>
-        <div class="button"><a href="/profile">Profile</a></div>
-    </div>
+        <section class="home-journey" aria-labelledby="home-journey-title">
+            <div class="home-section-heading">
+                <p>THE ADVENTURE</p>
+                <h2 id="home-journey-title">Explore. Learn. Compete.</h2>
+            </div>
 
+            <div class="home-feature-grid">
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">🌍</span>
+                    <span class="home-feature-number">01 / EXPLORE</span>
+                    <h3>Choose a Region</h3>
+                    <p>Travel across the whole world or focus on one continent at a time.</p>
+                </article>
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">🧭</span>
+                    <span class="home-feature-number">02 / CHALLENGE</span>
+                    <h3>Test Your Knowledge</h3>
+                    <p>Pick a difficulty and see how many geography questions you can answer.</p>
+                </article>
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">🏆</span>
+                    <span class="home-feature-number">03 / IMPROVE</span>
+                    <h3>Track Your Progress</h3>
+                    <p>Check your profile for past quizzes, your scores, and personal bests.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-account" aria-labelledby="home-account-title">
+            <div>
+                <p class="home-account-kicker">READY FOR TAKEOFF?</p>
+                <h2 id="home-account-title">Your next adventure awaits.</h2>
+                <p>Already an explorer? Sign in. New to GEO GAME? Create an account.</p>
+            </div>
+            <div class="home-account-actions">
+                <a class="home-create-button" href="/register">Create Account</a>
+                <a class="home-login-link" href="/login">Log In</a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
