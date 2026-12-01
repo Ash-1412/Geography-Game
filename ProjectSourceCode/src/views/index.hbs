@@ -1,72 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geo Game</title>
-
-    <style>
-        body {
-            background-color: #e5e5e5;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin: 0;
-        }
-
-        .menu {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            border: 2px solid black;
-            border-radius: 50%;
-            padding: 15px;
-            font-size: 24px;
-        }
-
-        h1 {
-            font-size: 100px;
-            font-weight: normal;
-            margin-top: 30px;
-            margin-bottom: 0;
-        }
-
-        .play {
-            border: 2px solid black;
-            border-radius: 50%;
-            width: 120px;
-            height: 120px;
-            margin: 180px auto 70px;
-            font-size: 70px;
-            line-height: 120px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: space-evenly;
-        }
-
-        .button {
-            border: 2px solid black;
-            padding: 20px 40px;
-            font-size: 30px;
-        }
-    </style>
+    <title>GEO GAME</title>
+    <link rel="stylesheet" href="/resources/css/styles.css">
 </head>
+<body class="home-page">
 
-<body>
+    {{> navbar}}
 
-    <div class="menu">⋮</div>
+    <main class="home-main">
+        <section class="home-hero">
+            <div class="home-copy">
+                <div class="compass" aria-hidden="true">✦</div>
+                <p class="home-kicker">Explore. Learn. Compete.</p>
+                <h1>GEO GAME</h1>
+                <p class="home-tagline">
+                    Test your geography knowledge with questions from around the world.
+                    Choose a region, pick a difficulty, and see how high you can score.
+                </p>
 
-    <h1>GEO<br>GAME</h1>
+                <div class="home-actions">
+                    <a class="home-play-button" href="/play">▶ Play Now</a>
+                    <a class="home-secondary-button" href="/profile">View Profile</a>
+                </div>
+            </div>
 
-    <div class="play">▶</div>
+            <div class="home-map-card" aria-label="World map decoration">
+                <img src="/resources/img/worldmap1.png" alt="Map of the world">
+                <p>Where will you explore first?</p>
+            </div>
+        </section>
 
-    <div class="buttons">
-        <div class="button"><a href="/levels">Levels</a></div>
-        <div class="button"><a href="/shop">Shop</a></div>
-        <div class="button"><a href="/profile">Profile</a></div>
-    </div>
+        <section class="home-features" aria-label="Game features">
+            <div class="home-feature">
+                <span class="feature-icon" aria-hidden="true">🌍</span>
+                <h2>Choose a Region</h2>
+                <p>Play across the whole world or focus on a specific continent.</p>
+            </div>
+
+            <div class="home-feature">
+                <span class="feature-icon" aria-hidden="true">🧭</span>
+                <h2>Pick Your Challenge</h2>
+                <p>Select a difficulty level that matches how much of a challenge you want.</p>
+            </div>
+
+            <div class="home-feature">
+                <span class="feature-icon" aria-hidden="true">🏆</span>
+                <h2>Track Your Progress</h2>
+                <p>Visit your profile to see scores, personal bests, and quiz history.</p>
+            </div>
+        </section>
+
+        <section class="home-account">
+            <h2>Ready to become an explorer?</h2>
+            <p>Log in to continue your progress, or create an account to get started.</p>
+            <div class="home-account-links">
+                <a href="/login">Log In</a>
+                <span>•</span>
+                <a href="/register">Create Account</a>
+            </div>
+        </section>
+    </main>
 
 </body>
 </html>
