@@ -1,5 +1,6 @@
+const bcrypt = require('bcrypt')
 const getIDfromUsername = require('./getIDfromUsername');
-const AuthenticatePasswordfromUsername = require('./AuthenticatePasswordFromUsername');
+const AuthenticatePasswordByUsername = require('./AuthenticatePasswordfromUsername');
 
 async function validateLogin(input) {
 
@@ -23,8 +24,9 @@ async function validateLogin(input) {
         // Fetch the password from the database
         const password_from_database = await AuthenticatePasswordfromUsername(username);
 
-        // Check if the password matches 
-        if (password !== password_from_database) {
+        // Checking if the hashed password matches with inputed password, then fail if it doesn't
+       const match = await bcrypt.compare(password, password_from_database);
+        if (!match) {
             return { success: false, message: 'Invalid username or password.' };
         }
 
