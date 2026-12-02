@@ -12,7 +12,11 @@
 <body class="auth-page">
 
     <!-- Shared navigation -->
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main class="auth-main" id="login-screen">
         <div class="login-card">
@@ -28,7 +32,7 @@
             </header>
 
             <!-- The backend can display an error here -->
-            <p id="login-error" role="alert" hidden></p>
+            <p id="login-error" role="alert" hidden>{{> message}}</p>
 
             <form id="login-form" action="/login" method="POST">
                 <div class="field">

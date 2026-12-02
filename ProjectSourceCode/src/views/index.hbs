@@ -12,7 +12,11 @@
 </head>
 <body class="home-page">
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main class="home-main">
         <section class="home-hero" aria-labelledby="home-title">

@@ -539,6 +539,50 @@ button, input { font: inherit; }
 
 a.option-btn { display: block; text-align: center; text-decoration: none; }
 
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.difficulty-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.difficulty-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.difficulty-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 5px;
+    min-height: 50px;
+    border: 2px solid #b8d0c5;
+    border-radius: 12px;
+    background: #f5f8f6;
+    color: #193d40;
+    text-align: center;
+}
+
+.difficulty-option input:checked + .difficulty-card {
+    background: #dceee5;
+    border-color: #397d65;
+}
+
+.difficulty-option input:focus-visible + .difficulty-card {
+    outline: 2px solid #397d65;
+}
+
+.difficulty-option:hover .difficulty-card {
+    background: #e6f0eb;
+}
+
 /* ==================== HOME / LANDING PAGE ==================== */
 /* Scoped to .home-page so these rules do not affect other pages. */
 body.home-page {

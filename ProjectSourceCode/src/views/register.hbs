@@ -12,7 +12,11 @@
 
 <body class="auth-page">
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main id="register-screen" class="auth-main">
 
