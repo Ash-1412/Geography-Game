@@ -12,7 +12,11 @@
 
 <body>
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main id="results-screen">
 
