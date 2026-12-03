@@ -30,9 +30,9 @@
 
             <!-- Sample stats: replace with player data later. -->
             <div class="stats">
-                <div class="stat"><strong>{{quizzes_played}}</strong><span>Quizzes Played</span></div>
-                <div class="stat"><strong>{{bestscore_points}}</strong><span>Highest Score</span></div>
-                <div class="stat"><strong>{{total_points}}</strong><span>Total Points</span></div>
+                <div class="stat"><strong>{{quizzes_played.count}}</strong><span>Quizzes Played</span></div>
+                <div class="stat"><strong>{{bestscore_points.score}}</strong><span>Highest Score</span></div>
+                <div class="stat"><strong>{{total_points.total}}</strong><span>Total Points</span></div>
             </div>
 
             <div class="sections">
@@ -41,15 +41,15 @@
                     <div class="history-table-wrapper">
                         <table class="history-table">
                             <thead>
-                                <tr><th>Score</th><th>Date</th><th>Points</th></tr>
+                                <tr><th>Name</th><th>Points</th></tr>
                             </thead>
+
+                            {{#each options}}
                             <tbody>
-                                <tr><td>5/12</td><td>5/12/2026</td><td class="points">5,000</td></tr>
-                                <tr><td>4/12</td><td>5/12/2026</td><td class="points">4,000</td></tr>
-                                <tr><td>3/12</td><td>5/12/2026</td><td class="points">3,000</td></tr>
-                                <tr><td>2/12</td><td>5/12/2026</td><td class="points">2,000</td></tr>
-                                <tr><td>1/12</td><td>5/12/2026</td><td class="points">1,000</td></tr>
+                                <tr><td>{{this.username}}</td><td>{{this.score}}</td></tr>
                             </tbody>
+                            {{/each}}
+
                         </table>
                     </div>
                 </section>
@@ -57,9 +57,7 @@
                 <section class="section">
                     <h3>🏆 Personal Best</h3>
                     <div class="trophy" aria-hidden="true">🥇</div>
-                    <div class="best-score">{{bestscore_points}}</div>
-                    <p>{{bestscore_outoftotal}} out of 10!</p>
-                    <div class="muted">{{bestscore_date}}</div>
+                    <p>{{bestscore_outoftotal.score}} out of 10!</p>
                     <span class="difficulty">{{bestscore_difficulty}}</span>
                 </section>
             </div>
