@@ -146,6 +146,20 @@ app.get('/difficulty', async (req, res) => {
   res.render('difficulty');
 });
 
+//======== LEADERBOARD ==================
+app.get('/leaderboard', async (req, res) => {
+    const scores = await db.any(`
+        SELECT username, score
+        FROM leaderboard
+        ORDER BY score::INT DESC
+        LIMIT 10
+    `);
+
+    res.render('leaderboard', {
+        options: scores
+    });
+});
+
 //======== QUIZ ROUTES (play, startGame, activeGame, answer, results) ==================
 app.use(require('./src/quizRoutes'));
 

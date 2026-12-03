@@ -1,4 +1,6 @@
 const express = require('express');
+const {db} = require('./db');
+const { saveScore } = require('./leaderboardRoutes.js');
 const {ALL, DIFFICULTIES, getRegions, buildQuiz} = require('./questions');
 
 const router = express.Router();
@@ -88,7 +90,7 @@ router.post('/answer', (req, res) => {
 });
 
 //======== FINAL SCORE ==================
-router.get('/results', (req, res) => {
+router.get('/results', async (req, res) => {
   const quiz = req.session.quiz;
   if (!quiz) return res.redirect('/play');
 
@@ -102,6 +104,11 @@ router.get('/results', (req, res) => {
     difficultyLabel: difficultyLabel(quiz.difficulty),
     result,
   });
+
+  if (req.session.user) {
+    await saveScore(req.session.user.username, quiz.score);
+  }
+
 });
 
 module.exports = router;

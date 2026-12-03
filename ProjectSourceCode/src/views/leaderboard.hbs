@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="theme-color" content="#1d3d42">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geo Game</title>
+    <script src="/resources/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/resources/css/styles.css?v=dark1">
+    <script src="/resources/js/theme-toggle.js" defer></script>
+</head>
+
+<body>
+
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
+
+    <main id="leaderboard-screen">
+
+        <header class="page-heading">
+            <div class="compass" aria-hidden="true">✦</div>
+            <h1>Explorer Leaderboard</h1>
+            <p>Your achievements shared with the world</p>
+        </header>
+
+        <section class="section">
+            <h3>Highest Scores</h3>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr><th>User</th><th>Points</th></tr>
+                    </thead>
+
+                    {{#each options}}
+                    <tbody>
+                        <tr><td>{{this.username}}</td><td>{{this.score}}</td></tr>
+                    </tbody>
+                    {{/each}}
+
+                </table>
+            </div>
+        </section>
+
+        {{!-- {{#each score}}
+            
+        {{/each}} --}}
+
+
+       <div class="footer-link"><a href="/">← Back to Home</a></div>
+
+    </main>
+
+</body>
+</html>
