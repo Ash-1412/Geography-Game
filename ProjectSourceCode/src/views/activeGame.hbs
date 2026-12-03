@@ -12,12 +12,16 @@
 
 <body>
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main id="question-screen">
 
         <div class="game-card">
-
+            
             <header id="question-header">
                 <div class="logo" aria-hidden="true">&#10022;</div>
                 <h1 id="game-title">Geo Game</h1>

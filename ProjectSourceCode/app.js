@@ -25,11 +25,18 @@ app.use(
   })
 );
 app.use('/resources', express.static(path.join(__dirname, 'src', 'resources')));
+app.use((req, res, next) => {
+    res.locals.loggedIn = !!req.session.user;
+    next();
+});
  
 //======== TEST ROUTE ==================
 app.get('/welcome', (req, res) => {
   res.json({status: 'success', message: 'Welcome!'});
 });
+
+//======== GLOBAL VARIABLES ================
+let difficulty_level = 1;
 
 //======== LANDING PAGE ==================
 app.get('/', (req, res) => res.render('index'));
@@ -40,7 +47,7 @@ app.get('/login', (req, res) => res.render('login'));
 app.post('/login', async (req, res) => {
   const {username, password} = req.body || {};
   if (typeof username !== 'string' || typeof password !== 'string') {
-    return res.status(400).json({message: 'Invalid input'});
+    return res.status(400).render('login', {message: 'Invalid Input'});
   }
   try {
     const user = await db.oneOrNone(
@@ -48,13 +55,13 @@ app.post('/login', async (req, res) => {
       [username]
     );
     if (!user || !(await bcrypt.compare(password, user.password))) {
-      return res.status(401).json({message: 'Invalid credentials'});
+      return res.status(401).render('login', {message: 'Invalid Credentials'});
     }
     req.session.user = {username: user.username};
-    return res.status(200).json({message: 'Login successful'});
+    return res.redirect('/profile');
   } catch (err) {
     console.error(err);
-    return res.status(500).json({message: 'Server error'});
+    return res.status(500).json({message: 'Server Error'});
   }
 });
  
@@ -105,6 +112,21 @@ app.post('/register', async (req, res) => {
     });
   }
 });
+
+//======== Logout ==================
+app.get('/logout', (req,res) => {
+
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).send('Logout Failed');
+    }
+
+    res.locals.loggedIn = false;
+
+    res.render('login',  {message: 'Logged out Successfully!'});
+  });
+
+});
  
 //======== PROFILE ==================
 app.get('/profile', (req, res) => {
@@ -112,8 +134,13 @@ app.get('/profile', (req, res) => {
     return res.redirect('/login');
   }
   res.render('profile', {username: req.session.user.username});
+  
 });
- 
+//======== SELECT REGION ==================
+app.get('/select-region', async (req, res) => {
+  res.render('select-region');
+});
+
 //======== Difficulty ==================
 app.get('/difficulty', async (req, res) => {
   res.render('difficulty');

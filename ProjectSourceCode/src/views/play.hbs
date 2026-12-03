@@ -12,7 +12,11 @@
 
 <body>
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main id="setup-screen">
 
@@ -31,22 +35,98 @@
             <form id="setup-form" action="/startGame" method="POST">
 
                 <div class="field">
-                    <label class="form-label" for="region">Region</label>
-                    <select class="form-control" id="region" name="region" required>
-                        <option value="all">All regions</option>
-                        {{#each regions}}
-                        <option value="{{this}}">{{this}}</option>
+
+                    <label class="form-label">Difficulty</label>
+
+                    <div class="difficulty-grid">
+
+                        {{#each difficulties}}
+                        <label class="difficulty-option">
+                            <input type="radio" name="difficulty" value="{{key}}"
+                                {{#if @first}}checked{{/if}} required>
+
+                            <span class="difficulty-card">
+                                <strong>{{label}}</strong>
+                                <small>{{hints}} hints</small>
+                            </span>
+                        </label>
                         {{/each}}
-                    </select>
+
+                    </div>
+
                 </div>
 
                 <div class="field">
-                    <label class="form-label" for="difficulty">Difficulty</label>
-                    <select class="form-control" id="difficulty" name="difficulty" required>
-                        {{#each difficulties}}
-                        <option value="{{key}}">{{label}} ({{hints}} hints)</option>
-                        {{/each}}
-                    </select>
+
+                    <label class="form-label">Region</label>
+
+                    <div class="region-grid">
+
+                        <label class="region-option whole-world">
+                            <input type="radio" name="region" value="all" checked>
+                            <span class="region-card">
+                                <span class="region-icon">🌐</span>
+                                <span class="region-name">Whole World</span>
+                                <span class="region-detail">A little bit of everywhere</span>
+                                <span class="region-tag">ALL REGIONS</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Africa">
+                            <span class="region-card">
+                                <span class="region-icon">🌍</span>
+                                <span class="region-name">Africa</span>
+                                <span class="region-detail">54 countries to discover</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Asia">
+                            <span class="region-card">
+                                <span class="region-icon">⛰️</span>
+                                <span class="region-name">Asia</span>
+                                <span class="region-detail">Mountains, cities & more</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Europe">
+                            <span class="region-card">
+                                <span class="region-icon">🏰</span>
+                                <span class="region-name">Europe</span>
+                                <span class="region-detail">Countries & capitals</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Americas">
+                            <span class="region-card">
+                                <span class="region-icon">🏔️</span>
+                                <span class="region-name">Americas</span>
+                                <span class="region-detail">From Arctic to tropics</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Antarctic">
+                            <span class="region-card">
+                                <span class="region-icon">🧊</span>
+                                <span class="region-name">Antarctic</span>
+                                <span class="region-detail">Explore a diverse continent</span>
+                            </span>
+                        </label>
+
+                        <label class="region-option">
+                            <input type="radio" name="region" value="Oceania">
+                            <span class="region-card">
+                                <span class="region-icon">🌊</span>
+                                <span class="region-name">Oceania</span>
+                                <span class="region-detail">Islands & the Pacific</span>
+                            </span>
+                        </label>
+
+                    </div>
                 </div>
 
                 <button type="submit" class="option-btn">Start Quiz</button>

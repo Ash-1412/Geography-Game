@@ -12,7 +12,11 @@
 </head>
 <body class="home-page">
 
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main class="home-main">
         <section class="home-hero" aria-labelledby="home-title">
@@ -69,17 +73,22 @@
             </div>
         </section>
 
-        <section class="home-account" aria-labelledby="home-account-title">
-            <div>
-                <p class="home-account-kicker">READY FOR TAKEOFF?</p>
-                <h2 id="home-account-title">Your next adventure awaits.</h2>
-                <p>Already an explorer? Sign in. New to GEO GAME? Create an account.</p>
-            </div>
-            <div class="home-account-actions">
-                <a class="home-create-button" href="/register">Create Account</a>
-                <a class="home-login-link" href="/login">Log In</a>
-            </div>
-        </section>
+        {{#unless loggedIn}}
+
+            <section class="home-account" aria-labelledby="home-account-title">
+                <div>
+                    <p class="home-account-kicker">READY FOR TAKEOFF?</p>
+                    <h2 id="home-account-title">Your next adventure awaits.</h2>
+                    <p>Already an explorer? Sign in. New to GEO GAME? Create an account.</p>
+                </div>
+                <div class="home-account-actions">
+                    <a class="home-create-button" href="/register">Create Account</a>
+                    <a class="home-login-link" href="/login">Log In</a>
+                </div>
+            </section>
+
+        {{/unless}}
+
     </main>
 </body>
 </html>
