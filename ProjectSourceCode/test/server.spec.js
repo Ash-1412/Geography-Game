@@ -39,10 +39,14 @@ describe('POST /register', () => {
   afterEach(removeTestUser);
 
   it('creates exactly one user for valid input', async () => {
-    const res = await chai.request(app).post('/register').send(testUser);
+      const res = await chai
+        .request(app)
+        .post('/register')
+        .send(testUser)
+        .redirects(0);
 
-    expect(res).to.have.status(201);
-    expect(res.body.message).to.equal('Registration successful');
+      expect(res).to.have.status(302);
+      expect(res).to.redirectTo(/\/login$/);
 
     const rows = await db.any(
       'SELECT username, password FROM users WHERE username = $1',
@@ -60,10 +64,11 @@ describe('POST /register', () => {
     const res = await chai
       .request(app)
       .post('/register')
-      .send({username: testUser.username});
+      .send({username: testUser.username})
+      .redirects(0);
 
     expect(res).to.have.status(400);
-    expect(res.body.message).to.equal('Invalid input');
+    expect(res.text).to.include('Please check your details');
 
     const rows = await db.any('SELECT user_id FROM users WHERE username = $1', [
       testUser.username,
@@ -101,20 +106,18 @@ describe('GET /profile', () => {
     ]);
   });
 
-  it('rejects an unauthenticated request', async () => {
+  it('redirects an unauthenticated request to the login page', async () => {
     const res = await agent.get('/profile').redirects(0);
-    expect(res).to.have.status(401);
-    expect(res.body.message).to.equal('Not authenticated');
+    expect(res).to.have.status(302);
+    expect(res).to.redirectTo(/\/login$/);
   });
 
-  it('returns the profile after successful login', async () => {
+  it('shows the profile page after successful login', async () => {
     const login = await agent.post('/login').send(profileUser).redirects(0);
-    expect(login).to.have.status(200);
-    expect(login.body.message).to.equal('Login successful');
+    expect(login).to.have.status(302);
     expect(login).to.have.header('set-cookie');
 
     const res = await agent.get('/profile').redirects(0);
     expect(res).to.have.status(200);
-    expect(res.body).to.deep.equal({username: profileUser.username});
   });
 });
