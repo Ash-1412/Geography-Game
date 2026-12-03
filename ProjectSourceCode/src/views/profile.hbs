@@ -10,12 +10,7 @@
     <script src="/resources/js/theme-toggle.js" defer></script>
 </head>
 <body class="profile-page">
-    
-    {{#if loggedIn}}
-        {{> active_navbar}}
-    {{else}}
-        {{> navbar}}
-    {{/if}}
+    {{> navbar}}
 
     <main class="profile-main">
         <header class="page-heading">
@@ -28,16 +23,16 @@
             <div class="welcome">
                 <div class="avatar" aria-hidden="true">🌎</div>
                 <div>
-                    <h2>Hello, username!</h2>
+                    <h2>Hello, {{username}}!</h2>
                     <p>Ready for your next adventure?</p>
                 </div>
             </div>
 
             <!-- Sample stats: replace with player data later. -->
             <div class="stats">
-                <div class="stat"><strong>5</strong><span>Quizzes Played</span></div>
-                <div class="stat"><strong>5,000</strong><span>Highest Score</span></div>
-                <div class="stat"><strong>15,000</strong><span>Total Points</span></div>
+                <div class="stat"><strong>{{quizzes_played}}</strong><span>Quizzes Played</span></div>
+                <div class="stat"><strong>{{bestscore_points}}</strong><span>Highest Score</span></div>
+                <div class="stat"><strong>{{total_points}}</strong><span>Total Points</span></div>
             </div>
 
             <div class="sections">
@@ -62,10 +57,10 @@
                 <section class="section">
                     <h3>🏆 Personal Best</h3>
                     <div class="trophy" aria-hidden="true">🥇</div>
-                    <div class="best-score">5,000 pts</div>
-                    <p>5 out of 12 questions correct</p>
-                    <div class="muted">May 12, 2026</div>
-                    <span class="difficulty">Hard Difficulty</span>
+                    <div class="best-score">{{bestscore_points}}</div>
+                    <p>{{bestscore_outoftotal}} out of 10!</p>
+                    <div class="muted">{{bestscore_date}}</div>
+                    <span class="difficulty">{{bestscore_difficulty}}</span>
                 </section>
             </div>
 
