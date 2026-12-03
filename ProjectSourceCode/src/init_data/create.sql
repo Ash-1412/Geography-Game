@@ -40,3 +40,13 @@ CREATE TABLE IF NOT EXISTS users_to_friends (
     FOREIGN KEY (user_id) REFERENCES users (user_id),
     FOREIGN KEY (friend_id) REFERENCES friends (friend_id)
 );
+
+CREATE TABLE IF NOT EXISTS quiz_results (
+    result_id SERIAL PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    score INT NOT NULL,
+    total INT NOT NULL,
+    region VARCHAR(50) NOT NULL,
+    difficulty VARCHAR(10) NOT NULL,
+    played_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

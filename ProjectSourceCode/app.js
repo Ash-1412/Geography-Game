@@ -133,51 +133,35 @@ app.get('/profile', async (req, res) => {
   if (!req.session.user) {
     return res.redirect('/login');
   }
-  const scores = await db.any(`
-        SELECT username, score
-        FROM leaderboard
-        WHERE username = $1 
-        ORDER BY score::INT DESC
-        LIMIT 5
-    `, [req.session.user.username]);
-  
-  const quizzes = await db.oneOrNone(`
-        SELECT COUNT(*) AS count
-        FROM leaderboard
-        WHERE username = $1 
-    `, [req.session.user.username]);
-  
-  const highestScore = await db.oneOrNone(`
-        SELECT score
-        FROM leaderboard
-        WHERE username = $1 
-        ORDER BY score::INT DESC
-        LIMIT 1
-    `, [req.session.user.username]);
+  const username = req.session.user.username;
 
-  const personalBest = await db.oneOrNone(`
-        SELECT score
-        FROM leaderboard
-        WHERE username = $1 
-        ORDER BY score::INT DESC
-        LIMIT 1
-    `, [req.session.user.username]);
+  try {
+    const stats = await db.one(
+      `SELECT COUNT(*)::int AS played,
+              COALESCE(MAX(score), 0)::int AS best,
+              COALESCE(SUM(score), 0)::int AS total
+       FROM quiz_results WHERE username = $1`,
+      [username]
+    );
+    const history = await db.any(
+      `SELECT username, score FROM quiz_results
+       WHERE username = $1 ORDER BY played_at DESC LIMIT 10`,
+      [username]
+    );
 
-  const totalPoints = await db.oneOrNone(`
-        SELECT SUM(score::INT) AS total
-        FROM leaderboard
-        WHERE username = $1 
-    `, [req.session.user.username]);
-
-  res.render('profile', {
-    username: req.session.user.username,
-    options: scores,
-    quizzes_played: quizzes,
-    bestscore_points: highestScore,
-    total_points: totalPoints,
-    bestscore_outoftotal: personalBest
-  });
-  
+    res.render('profile', {
+      loggedIn: true,
+      username,
+      quizzes_played: {count: stats.played},
+      bestscore_points: {score: stats.best},
+      total_points: {total: stats.total},
+      bestscore_outoftotal: {score: stats.best},
+      options: history,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Could not load your profile.');
+  }
 });
 //======== SELECT REGION ==================
 app.get('/select-region', async (req, res) => {

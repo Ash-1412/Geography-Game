@@ -73,7 +73,7 @@ router.get('/activeGame', (req, res) => {
 });
 
 //======== CHECK AN ANSWER ==================
-router.post('/answer', (req, res) => {
+router.post('/answer', async (req, res) => {
   const quiz = req.session.quiz;
   if (!quiz || quiz.index >= quiz.questions.length) return res.redirect('/play');
 
@@ -86,7 +86,29 @@ router.post('/answer', (req, res) => {
   }
 
   quiz.index += 1;
-  res.redirect(quiz.index >= quiz.questions.length ? '/results' : '/activeGame');
+  const finished = quiz.index >= quiz.questions.length;
+
+  // Save once, and only for logged-in players
+  if (finished && !quiz.saved && req.session.user) {
+    try {
+      await db.none(
+        `INSERT INTO quiz_results (username, score, total, region, difficulty)
+         VALUES ($1, $2, $3, $4, $5)`,
+        [
+          req.session.user.username,
+          quiz.score,
+          quiz.questions.length,
+          quiz.region,
+          quiz.difficulty,
+        ]
+      );
+      quiz.saved = true;
+    } catch (err) {
+      console.error('Could not save quiz result:', err);
+    }
+  }
+
+  res.redirect(finished ? '/results' : '/activeGame');
 });
 
 //======== FINAL SCORE ==================
