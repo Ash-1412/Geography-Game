@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS leaderboard (
-    leaderboard_id INT PRIMARY KEY,
+    leaderboard_id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL,
     score VARCHAR(60) NOT NULL
 );
