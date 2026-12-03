@@ -10,7 +10,6 @@
     <script src="/resources/js/theme-toggle.js" defer></script>
 </head>
 <body class="profile-page">
-    
     {{#if loggedIn}}
         {{> active_navbar}}
     {{else}}
@@ -28,16 +27,16 @@
             <div class="welcome">
                 <div class="avatar" aria-hidden="true">🌎</div>
                 <div>
-                    <h2>Hello, username!</h2>
+                    <h2>Hello, {{username}}!</h2>
                     <p>Ready for your next adventure?</p>
                 </div>
             </div>
 
             <!-- Sample stats: replace with player data later. -->
             <div class="stats">
-                <div class="stat"><strong>5</strong><span>Quizzes Played</span></div>
-                <div class="stat"><strong>5,000</strong><span>Highest Score</span></div>
-                <div class="stat"><strong>15,000</strong><span>Total Points</span></div>
+                <div class="stat"><strong>{{quizzes_played.count}}</strong><span>Quizzes Played</span></div>
+                <div class="stat"><strong>{{bestscore_points.score}}</strong><span>Highest Score</span></div>
+                <div class="stat"><strong>{{total_points.total}}</strong><span>Total Points</span></div>
             </div>
 
             <div class="sections">
@@ -46,15 +45,15 @@
                     <div class="history-table-wrapper">
                         <table class="history-table">
                             <thead>
-                                <tr><th>Score</th><th>Date</th><th>Points</th></tr>
+                                <tr><th>Name</th><th>Points</th></tr>
                             </thead>
+
+                            {{#each options}}
                             <tbody>
-                                <tr><td>5/12</td><td>5/12/2026</td><td class="points">5,000</td></tr>
-                                <tr><td>4/12</td><td>5/12/2026</td><td class="points">4,000</td></tr>
-                                <tr><td>3/12</td><td>5/12/2026</td><td class="points">3,000</td></tr>
-                                <tr><td>2/12</td><td>5/12/2026</td><td class="points">2,000</td></tr>
-                                <tr><td>1/12</td><td>5/12/2026</td><td class="points">1,000</td></tr>
+                                <tr><td>{{this.username}}</td><td>{{this.score}}</td></tr>
                             </tbody>
+                            {{/each}}
+
                         </table>
                     </div>
                 </section>
@@ -62,10 +61,8 @@
                 <section class="section">
                     <h3>🏆 Personal Best</h3>
                     <div class="trophy" aria-hidden="true">🥇</div>
-                    <div class="best-score">5,000 pts</div>
-                    <p>5 out of 12 questions correct</p>
-                    <div class="muted">May 12, 2026</div>
-                    <span class="difficulty">Hard Difficulty</span>
+                    <p>{{bestscore_outoftotal.score}} out of 10!</p>
+                    <!-- <span class="difficulty">{{bestscore_difficulty}}</span> -->
                 </section>
             </div>
 

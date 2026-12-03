@@ -129,11 +129,54 @@ app.get('/logout', (req,res) => {
 });
  
 //======== PROFILE ==================
-app.get('/profile', (req, res) => {
+app.get('/profile', async (req, res) => {
   if (!req.session.user) {
     return res.redirect('/login');
   }
-  res.render('profile', {username: req.session.user.username});
+  const scores = await db.any(`
+        SELECT username, score
+        FROM leaderboard
+        WHERE username = $1 
+        ORDER BY score::INT DESC
+        LIMIT 5
+    `, [req.session.user.username]);
+  
+  const quizzes = await db.oneOrNone(`
+        SELECT COUNT(*) AS count
+        FROM leaderboard
+        WHERE username = $1 
+    `, [req.session.user.username]);
+  
+  const highestScore = await db.oneOrNone(`
+        SELECT score
+        FROM leaderboard
+        WHERE username = $1 
+        ORDER BY score::INT DESC
+        LIMIT 1
+    `, [req.session.user.username]);
+
+  const personalBest = await db.oneOrNone(`
+        SELECT score
+        FROM leaderboard
+        WHERE username = $1 
+        ORDER BY score::INT DESC
+        LIMIT 1
+    `, [req.session.user.username]);
+
+  const totalPoints = await db.oneOrNone(`
+        SELECT SUM(score::INT) AS total
+        FROM leaderboard
+        WHERE username = $1 
+    `, [req.session.user.username]);
+
+  res.render('profile', {
+    username: req.session.user.username,
+    options: scores,
+    quizzes_played: quizzes,
+    bestscore_points: highestScore,
+    total_points: totalPoints,
+    bestscore_outoftotal: personalBest
+  });
   
 });
 //======== SELECT REGION ==================
