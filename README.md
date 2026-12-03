@@ -13,4 +13,4 @@ To run locally you need to: Download all of the files, run docker containers for
 
 How to run the tests
 
-Link to the deployed application - "url from later lab will go here"
+Link to the deployed application - https://geography-game-kila.onrender.com
