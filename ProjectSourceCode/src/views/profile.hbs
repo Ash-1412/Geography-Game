@@ -10,7 +10,11 @@
     <script src="/resources/js/theme-toggle.js" defer></script>
 </head>
 <body class="profile-page">
-    {{> navbar}}
+    {{#if loggedIn}}
+        {{> active_navbar}}
+    {{else}}
+        {{> navbar}}
+    {{/if}}
 
     <main class="profile-main">
         <header class="page-heading">
