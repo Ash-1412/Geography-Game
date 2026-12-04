@@ -83,9 +83,28 @@ async function apiToDatabase() {
   await db.none(pgp.helpers.insert(rows, columns));
   console.log(`Stored ${rows.length} countries`);
 }
-
+async function ensureTables() {
+  await db.none(`
+    CREATE TABLE IF NOT EXISTS quiz_results (
+      result_id SERIAL PRIMARY KEY,
+      username VARCHAR(50) NOT NULL,
+      score INT NOT NULL,
+      total INT NOT NULL,
+      region VARCHAR(50) NOT NULL,
+      difficulty VARCHAR(10) NOT NULL,
+      played_at TIMESTAMP NOT NULL DEFAULT NOW()
+    );
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(100) UNIQUE;
+  `);
+}
 //======== START SERVER ==================
 async function startServer() {
+  try {
+    await ensureTables();
+  } catch (error) {
+    console.error('Could not create tables:', error.message);
+  }
+
   try {
     await apiToDatabase();
   } catch (error) {
