@@ -175,16 +175,23 @@ app.get('/difficulty', async (req, res) => {
 
 //======== LEADERBOARD ==================
 app.get('/leaderboard', async (req, res) => {
-    const scores = await db.any(`
-        SELECT username, score
-        FROM leaderboard
-        ORDER BY score::INT DESC
-        LIMIT 10
-    `);
+  try {
+    const scores = await db.any(
+      `SELECT username, MAX(score)::int AS score
+       FROM quiz_results
+       GROUP BY username
+       ORDER BY score DESC, username
+       LIMIT 10`
+    );
 
     res.render('leaderboard', {
-        options: scores
+      loggedIn: !!req.session.user,
+      options: scores,
     });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Could not load the leaderboard.');
+  }
 });
 
 //======== QUIZ ROUTES (play, startGame, activeGame, answer, results) ==================
